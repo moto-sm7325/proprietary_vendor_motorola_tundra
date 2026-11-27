@@ -5108,64 +5108,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libFace3DTA",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libFace3DTA.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libutils",
-                "libQSEEComAPI",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libFace3D_hlos",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libFace3D_hlos.so",
-            ],
-            shared_libs: [
-                "libFace3DTA",
-                "libQ6MSFR_manager_stub",
-                "libscveCommon_stub",
-                "liblog",
-                "libcdsprpc",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libQ6MSFR_manager_stub",
     owner: "motorola",
     strip: {
@@ -6462,42 +6404,6 @@ cc_prebuilt_library_shared {
                 "libdl",
                 "liblog",
                 "libc++",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libface3d_dev",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libface3d_dev.so",
-            ],
-            shared_libs: [
-                "libutils",
-                "libbinder",
-                "liblog",
-                "libcutils",
-                "libui",
-                "libion",
-                "libFace3D_hlos",
-                "libFace3DTA",
-                "libQ6MSFR_manager_stub",
-                "libcamera2ndk_vendor",
-                "libmediandk",
-                "libnativewindow",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
             ],
         },
     },
@@ -8046,6 +7952,44 @@ dex_import {
 }
 
 cc_prebuilt_binary {
+    name: "android.hardware.biometrics.face@1.0-service.faceauth",
+    owner: "motorola",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/android.hardware.biometrics.face@1.0-service.faceauth",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "libutils",
+                "liblog",
+                "libui",
+                "libion",
+                "android.hardware.biometrics.face@1.0",
+                "vendor.qti.hardware.secureprocessor.common@1.0",
+                "vendor.qti.hardware.secureprocessor.config@1.0",
+                "vendor.qti.hardware.secureprocessor.device@1.0",
+                "vendor.qti.hardware.secureprocessor.common@1.0-helper",
+                "libcamera2ndk_vendor",
+                "libmediandk",
+                "libnativewindow",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
     name: "android.hardware.biometrics.fingerprint@2.1-service-ets",
     owner: "motorola",
     target: {
@@ -8105,6 +8049,43 @@ cc_prebuilt_binary {
                 "libbinder",
                 "motorola.hardware.camera.desktop@1.0",
                 "motorola.hardware.camera.desktop@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.secureprocessor@1.0",
+    owner: "motorola",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/hw/vendor.qti.hardware.secureprocessor@1.0",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libbase",
+                "libutils",
+                "libhardware",
+                "libhidlbase",
+                "libbinder",
+                "libQSEEComAPI",
+                "vendor.qti.hardware.secureprocessor.common@1.0",
+                "vendor.qti.hardware.secureprocessor.config@1.0",
+                "vendor.qti.hardware.secureprocessor.device@1.0",
+                "vendor.qti.hardware.secureprocessor.common@1.0-helper",
                 "libc++",
                 "libc",
                 "libm",
